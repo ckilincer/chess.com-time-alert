@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Chess.com Süre Uyarısı",
-  "version": "1.8",
-  "description": "Sıra sendeyken 60/45/30 sn'de tak-tak, 20 sn altında hızlanan bip; sağdaki reklamı gizler.",
+  "version": "1.9",
+  "description": "Sıra sendeyken 1:45-0:30 arası artan kapı vuruşları, 20 sn altında yumuşak bup; rakip 0:15'te gong; sağdaki reklamı gizler.",
   "content_scripts": [
     {
       "matches": [
