@@ -1,3 +1,11 @@
 *.zip
 !firefox/sure-uyarisi-firefox.zip
 __pycache__/
+
+# Calisma notlari ve yerel gonderim dosyasi: D:\REPOS'ta kalir, herkese acik depoya girmez
+# (2026-12-20, kullanici; kural D199, mekanizma SITE-PANEL/kurallar.py k_public_notlar)
+/CLAUDE.md
+/PROJE.md
+/STATUS.md
+/Lessons/
+/revizyon.bat
