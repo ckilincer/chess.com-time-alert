@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Chess.com Süre Uyarısı",
-  "version": "1.9",
-  "description": "Sıra sendeyken 1:45-0:30 arası artan kapı vuruşları, 20 sn altında yumuşak bup; rakip 0:15'te gong; sağdaki reklamı gizler.",
+  "version": "2.0",
+  "description": "Sıra sendeyken 1:45-0:30 arası artan kapı vuruşları, 20 sn altında sıklaşan kurbağa vraklaması; rakip 0:15'te gong; sağdaki reklamı gizler.",
   "content_scripts": [
     {
       "matches": [
@@ -42,5 +42,15 @@
         ]
       }
     }
-  }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "vrak.wav"
+      ],
+      "matches": [
+        "https://www.chess.com/*"
+      ]
+    }
+  ]
 }

@@ -25,6 +25,8 @@ def paket_dosyalari():
         dosyalar.update(cs.get("js", []))
         dosyalar.update(cs.get("css", []))
     dosyalar.update(m.get("icons", {}).values())
+    for war in m.get("web_accessible_resources", []):
+        dosyalar.update(war.get("resources", []))
     dosyalar.update(m.get("action", {}).get("default_icon", {}).values())
     for bg in ("service_worker", "scripts"):
         v = m.get("background", {}).get(bg)

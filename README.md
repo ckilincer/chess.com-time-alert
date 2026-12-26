@@ -2,10 +2,10 @@
 
 Chess.com'da oynarken süreni sesle hatırlatan küçük bir tarayıcı eklentisi:
 
-- **Senin saatin:** 1:45'te 1, 1:30'da 2, 1:00'da 3, 0:45'te 4, 0:30'da 5 kapı vuruşu; 0:20'nin altında giderek hızlanan yumuşak "bup".
+- **Senin saatin:** 1:45'te 1, 1:30'da 2, 1:00'da 3, 0:45'te 4, 0:30'da 5 kapı vuruşu; 0:20'nin altında giderek sıklaşan kurbağa vraklaması, son 5 saniyede aralıksız "vrakvrakvrak".
 - **Rakibin saati:** 0:15'e inince bir gong.
 
-*A tiny browser extension that knocks 1–5 times as **your** Chess.com clock passes 1:45, 1:30, 1:00, 0:45 and 0:30, plays a soft accelerating tone below 20 seconds, and strikes a gong when your opponent drops to 15 seconds — the pitch rises and the beeps speed up as time runs out. English below.*
+*A tiny browser extension that knocks 1–5 times as **your** Chess.com clock passes 1:45, 1:30, 1:00, 0:45 and 0:30, croaks like a frog below 20 seconds — faster and faster, nonstop in the last 5, and strikes a gong when your opponent drops to 15 seconds — the pitch rises and the beeps speed up as time runs out. English below.*
 
 ![ikon](icons/icon128.png)
 
@@ -37,10 +37,10 @@ Geçici yükleme tarayıcı kapanınca silinir; kalıcı kurulum için eklenti a
 |---|---|
 | `TAK_PLAN` ([sn, vuruş]) | 105→1, 90→2, 60→3, 45→4, 30→5 |
 | `TAK_SES` (0–1) | 0.7 |
-| `ESIK` (bup başlangıcı, sn) | 20 |
-| `SES` (bup, 0–1) | 0.35 |
-| `FREK_BAS` / `FREK_SON` (Hz) | 330 / 520 |
-| `ARALIK_BAS` / `ARALIK_SON` (ms) | 1000 / 110 |
+| `ESIK` (vraklama başlangıcı, sn) | 20 |
+| `SES` (vraklama, 0–1) | 0.8 |
+| `ARALIK_BAS` (20 sn'de vrak aralığı, ms) | 1000 |
+| `SUREKLI_ESIK` (aralıksız vraklama, sn) | 5 |
 | `GONG_ESIK` (rakip, sn) | 15 |
 | `GONG_SES` (0–1) | 0.5 |
 
