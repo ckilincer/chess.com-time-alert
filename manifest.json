@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Chess.com Süre Uyarısı",
-  "version": "2.0",
+  "version": "2.1",
   "description": "Sıra sendeyken 1:45-0:30 arası artan kapı vuruşları, 20 sn altında sıklaşan kurbağa vraklaması; rakip 0:15'te gong; sağdaki reklamı gizler.",
   "content_scripts": [
     {

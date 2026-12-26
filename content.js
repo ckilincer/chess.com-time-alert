@@ -15,6 +15,7 @@
   const SUREKLI_ESIK = 5;   // bu saniyenin altında vraklar arka arkaya, aralıksız
   const GONG_ESIK = 15;     // rakibin bu saniyeye inince gong
   const GONG_SES = 0.5;     // gong ses düzeyi 0..1
+  const ATLAMA = 2.5;       // tek okumada bundan fazla azalma = sayfa yüklendi / oyun değişti, akış sayılmaz (sn)
 
   let ctx = null;
   let bipSay = 0, takSay = 0, vurusSay = 0, gongSay = 0;
@@ -137,7 +138,9 @@
       const s = saniye(el);
       if (s === null) return null;
       const simdi = performance.now();
-      if (onceki !== null && s < onceki) sonAzalma = simdi;
+      // Yalnız küçük azalma akıştır. Sayfa açılışında saat 2:00'dan 0:00'a atlar: bu akış değil
+      // (2026-12-26: bitmiş oyun sayfası açılınca 5 vuruş çalıyordu).
+      if (onceki !== null && s < onceki && onceki - s <= ATLAMA) sonAzalma = simdi;
       onceki = s;
       const sira = el.classList.contains('clock-player-turn');
       return { s, akiyor: sira && (simdi - sonAzalma < 1300) };
@@ -153,7 +156,7 @@
   function isaretle(d, r) {
     try {
       document.documentElement.dataset.ckSure = JSON.stringify({
-        v: '2.0', saat: d ? d.s : null, akiyor: d ? d.akiyor : null, rakip: r ? r.s : null,
+        v: '2.1', saat: d ? d.s : null, akiyor: d ? d.akiyor : null, rakip: r ? r.s : null,
         ses: ctx ? ctx.state : 'yok', bip: bipSay, tak: takSay, vurus: vurusSay, gong: gongSay });
     } catch (e) {}
   }
@@ -165,13 +168,14 @@
 
     if (!r) gongOnceki = null;
     else {
-      if (r.akiyor && gongOnceki !== null && gongOnceki > GONG_ESIK && r.s <= GONG_ESIK) gong();
+      if (r.akiyor && gongOnceki !== null && gongOnceki - r.s <= ATLAMA &&
+          gongOnceki > GONG_ESIK && r.s <= GONG_ESIK) gong();
       gongOnceki = r.s;
     }
 
     if (!d) takOnceki = null;
     else {
-      if (d.akiyor && takOnceki !== null) {
+      if (d.akiyor && takOnceki !== null && takOnceki - d.s <= ATLAMA) {
         const gecilen = TAK_PLAN.filter(([e]) => takOnceki > e && d.s <= e);
         if (gecilen.length) kapiCal(gecilen[gecilen.length - 1][1]);
       }
